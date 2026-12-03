@@ -27,7 +27,7 @@
     '.ns-credit:hover b,.ns-credit:focus-visible b{background-size:100% 100%;color:#0B3B5B}' +
     '.ns-credit:focus-visible{outline:2px solid #F5A524;outline-offset:3px;border-radius:4px}' +
     '@media (max-width:380px){.ns-credit{white-space:normal}}' +
-    '.ns-want{color:inherit!important;font:inherit;font-size:.92em;opacity:.85;text-decoration:underline dotted!important;text-underline-offset:3px;margin-left:.6em;white-space:nowrap}' +
+    '.ns-want{color:inherit!important;font:inherit;font-size:.92em;opacity:1;text-decoration:underline dotted!important;text-underline-offset:3px;margin-left:.6em;white-space:nowrap}' +
     '.ns-want:hover,.ns-want:focus-visible{opacity:1;text-decoration-style:solid!important}' +
     '@media (prefers-reduced-motion:reduce){.ns-credit b{transition:none}}';
 
