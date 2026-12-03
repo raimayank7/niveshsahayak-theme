@@ -459,7 +459,7 @@ function cardHTML(p){
   try{ date=new Date(p.d).toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'}); }catch(e){}
   var media = p.i ? '<img src="'+esc(p.i)+'" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>' : (cardTpl&&cardTpl.ph||'');
   return '<article class="ns-card" lang="'+LANGS[p.l].html+'">'+
-    '<a class="ns-card__media" href="'+esc(p.u)+'" tabindex="-1">'+media+'</a>'+
+    '<a class="ns-card__media" href="'+esc(p.u)+'" tabindex="-1" aria-label="'+esc(p.t)+'">'+media+'</a>'+
     '<div class="ns-card__body">'+
       (topic?'<a class="ns-chip" href="/search/label/'+encodeURIComponent(topic)+'">'+esc(topicTxt)+'</a>':'')+
       '<h3 class="ns-card__title"><a href="'+esc(p.u)+'">'+esc(p.t)+'</a></h3>'+

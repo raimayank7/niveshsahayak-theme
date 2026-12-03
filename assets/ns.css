@@ -239,3 +239,5 @@ button,input,select,textarea,optgroup{font-family:inherit}
 }
 @keyframes nsSheet{from{transform:translateY(36px);opacity:.5}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.ns-header.is-menu .ns-nav{animation:none}}
+/* audit 3 Dec 2026: the floating "Ask on WhatsApp" button no longer sits on the credit line and "Want a site like this?" at the very end of the page */
+body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}

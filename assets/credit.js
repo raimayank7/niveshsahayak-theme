@@ -21,7 +21,7 @@
   /* the teal NS emblem: gold N for light footers, silver N for dark ones (picked from the footer's text colour, see tone()) */
   var BRAND = 'https://assets.niveshsahayak.in/assets/brand/credit-mark-';
   /* quiet by design: it takes the footer's own colour and font, only the name is bold with a thin amber underline */
-  var CSS = '.ns-credit{display:inline-flex;align-items:center;gap:6px;color:inherit!important;text-decoration:none!important;font:inherit;vertical-align:middle;white-space:nowrap}' +
+  var CSS = '.ns-credit,a.ns-credit{display:inline-flex!important;align-items:center!important;gap:6px!important;color:inherit!important;text-decoration:none!important;font:inherit;vertical-align:middle;white-space:nowrap}' +
     '.ns-credit img{width:auto!important;height:24px!important;max-width:none;flex:none;margin:0!important;border:0!important;box-shadow:none!important;background:none!important}' +
     '.ns-credit b{font-weight:700;background:linear-gradient(#F5A524,#F5A524) 0 100%/100% 1.5px no-repeat;padding-bottom:1px;transition:background-size .2s}' +
     '.ns-credit:hover b,.ns-credit:focus-visible b{background-size:100% 100%;color:#0B3B5B}' +
