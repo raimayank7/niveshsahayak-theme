@@ -1028,15 +1028,26 @@ loadPages(nsMain);
       ['fees', 'Student Fees'], ['fee-receipt', 'Fee Receipt'], ['marketplace', 'Online Sellers']],
     [['designs', 'Website Designs'], ['bio', 'Bio Pages']]
   ];
+  var SV = function (d) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var ICONS = [SV('<path d="M6 2h9l3 3v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>'), SV('<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h2M2 10h20"/>'),
+    SV('<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>'), SV('<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),
+    SV('<path d="M14 7l3-3 3 3-3 3"/><path d="M17 4v6"/><path d="M3 21l7-7"/><path d="M6 11l7 7"/>'), SV('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>')];
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function url(a) { return 'https://' + (/[.\/]/.test(a) ? a : a + '.niveshsahayak.in/'); }
   var h = '<section class="ns-tools" id="free-tools" aria-labelledby="ns-tools-h"><div class="ns-wrap"><h2 id="ns-tools-h">' + esc(S[0]) + '</h2><p>' + esc(S[1]) + '</p>' +
     G.map(function (g, i) {
-      return '<h3>' + esc(S[3][i]) + '</h3><ul>' + g.map(function (x) { return '<li><a href="' + url(x[0]) + '">' + esc(x[1]) + '</a></li>'; }).join('') + '</ul>';
+      /* UI pass 4 Dec 2026: one colour and line icon per group, tool count, equal card heights, a chevron, NSBiz as the main card,
+         long groups fold to 8 cards on phones with a Show all button. */
+      var more = { en: 'Show all', hi: 'सभी देखें', pa: 'ਸਾਰੇ ਵੇਖੋ', bho: 'सब देखीं' }[lang];
+      return '<div class="ns-tg ns-tg--' + i + '"><h3><span class="ns-tg__ic" aria-hidden="true">' + ICONS[i] + '</span>' + esc(S[3][i]) +
+        ' <span class="ns-tg__n">' + g.length + '</span></h3><ul' + (g.length > 8 ? ' class="ns-tg__long"' : '') + '>' +
+        g.map(function (x, k) { return '<li' + (x[0] === 'app' ? ' class="ns-tg__main"' : '') + '><a href="' + url(x[0]) + '"><span>' + esc(x[1]) + '</span></a></li>'; }).join('') +
+        '</ul>' + (g.length > 8 ? '<button type="button" class="ns-tg__more" aria-expanded="false">' + esc(more) + ' (' + g.length + ')</button>' : '') + '</div>';
     }).join('') +
     '<p class="ns-tools__all"><a href="https://app.niveshsahayak.in/">' + esc(S[2]) + ' →</a></p></div></section>';
   function add() {
     if (document.getElementById('free-tools')) return;
+    setTimeout(function () { [].forEach.call(document.querySelectorAll('#free-tools .ns-tg__more'), function (b) { b.onclick = function () { var o = b.previousElementSibling.classList.toggle('is-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.hidden = o; }; }); }, 0);
     var at = document.getElementById('invest') || document.querySelector('footer.ns-footer');
     if (at) at.insertAdjacentHTML('beforebegin', h);
     if (/^Nivesh Sahayak$/.test(document.title.trim())) document.title = 'Nivesh Sahayak: Investment Guides and Free GST Billing Software';

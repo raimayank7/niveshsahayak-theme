@@ -241,3 +241,30 @@ button,input,select,textarea,optgroup{font-family:inherit}
 @media (prefers-reduced-motion:reduce){.ns-header.is-menu .ns-nav{animation:none}}
 /* audit 3 Dec 2026: the floating "Ask on WhatsApp" button no longer sits on the credit line and "Want a site like this?" at the very end of the page */
 body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+
+/* Home tool list, UI pass 4 Dec 2026: equal card heights, group colour + icon + count, chevron, NSBiz main card, phones fold long groups */
+.ns-tools{scroll-margin-top:90px}
+.ns-tg{--tg:#0E9F8E}.ns-tg--1{--tg:#3B82F6}.ns-tg--2{--tg:#D97706}.ns-tg--3{--tg:#8B5CF6}.ns-tg--4{--tg:#E11D48}.ns-tg--5{--tg:#0891B2}
+.ns-tools .ns-tg h3{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:1rem;letter-spacing:.01em;color:var(--ink)}
+.ns-tg__ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:var(--tg);background:color-mix(in srgb,var(--tg) 14%,transparent)}
+.ns-tg__n{font-size:.78rem;font-weight:700;color:var(--muted);padding:1px 8px;border:1px solid var(--line);border-radius:999px}
+.ns-tools .ns-tg ul{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));grid-auto-rows:1fr;gap:10px}
+.ns-tools .ns-tg li a{position:relative;height:100%;min-height:52px;padding:10px 34px 10px 14px;border-left:3px solid var(--tg);font-size:.95rem;line-height:1.3;transition:border-color .15s,background .15s,transform .15s}
+.ns-tools .ns-tg li a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ns-tools .ns-tg li a::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg);opacity:.35;transition:opacity .15s,right .15s}
+.ns-tools .ns-tg li a:hover,.ns-tools .ns-tg li a:focus-visible{border-color:var(--tg);background:color-mix(in srgb,var(--tg) 8%,var(--surface));color:var(--ink);transform:translateY(-1px)}
+.ns-tools .ns-tg li a:hover::after,.ns-tools .ns-tg li a:focus-visible::after{opacity:.9;right:10px}
+.ns-tools .ns-tg li.ns-tg__main{grid-column:span 2}
+.ns-tools .ns-tg li.ns-tg__main a{background:var(--tg);border-color:var(--tg);color:#fff}
+.ns-tools .ns-tg li.ns-tg__main a::after{opacity:.85}
+.ns-tools .ns-tg li.ns-tg__main a:hover,.ns-tools .ns-tg li.ns-tg__main a:focus-visible{background:color-mix(in srgb,var(--tg) 85%,#000);color:#fff}
+.ns-tg__more{display:none}
+@media (prefers-reduced-motion:reduce){.ns-tools .ns-tg li a{transition:none;transform:none!important}}
+@media (max-width:640px){
+  .ns-tools .ns-tg ul{grid-template-columns:1fr 1fr;gap:8px}
+  .ns-tools .ns-tg li a{min-height:48px;font-size:.9rem;padding:8px 26px 8px 11px}
+  .ns-tools .ns-tg li a::after{right:10px}
+  .ns-tg ul.ns-tg__long:not(.is-open) li:nth-child(n+9){display:none}
+  .ns-tg ul.ns-tg__long:has(.ns-tg__main):not(.is-open) li:nth-child(n+8){display:none}
+  .ns-tg__more{display:block;width:100%;margin-top:8px;min-height:44px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--primary);font:inherit;font-weight:700;cursor:pointer}
+}
