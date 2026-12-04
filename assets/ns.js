@@ -1082,3 +1082,17 @@ loadPages(nsMain);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Search descriptions for posts (audit 4 Dec 2026). Blogger's API cannot set a post's search description and the
+   theme head has none, so posts got no meta description at all. Google renders this script and reads the tag.
+   Texts: assets/data/post-desc.json (path -> description). A search description typed in Blogger always wins. */
+(function(){
+  var p=location.pathname; if(!/^\/\d{4}\/\d{2}\/[^\/]+\.html$/.test(p)) return;
+  var m=document.querySelector('meta[name=description]'); if(m && (m.getAttribute('content')||'').trim()) return;
+  fetch('https://assets.niveshsahayak.in/assets/data/post-desc.json',{cache:'force-cache'}).then(function(r){return r.ok?r.json():{};}).then(function(map){
+    var d=map[p]; if(!d) return;
+    function put(attr,key,val){ var e=document.head.querySelector('meta['+attr+'="'+key+'"]'); if(!e){ e=document.createElement('meta'); e.setAttribute(attr,key); document.head.appendChild(e); } e.setAttribute('content',val); }
+    put('name','description',d); put('property','og:description',d); put('name','twitter:description',d);
+    [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'),function(s){ try{ var o=JSON.parse(s.text); if(o && o['@type']==='BlogPosting'){ o.description=d; s.text=JSON.stringify(o); } }catch(e){} });
+  }).catch(function(){});
+})();
