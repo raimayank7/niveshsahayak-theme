@@ -591,7 +591,7 @@ function seoBusiness(){
   var path=location.pathname;
   if(!(body.classList.contains('is-home') || /\/p\/(about|contact|services)\.html$/.test(path))) return;
   addLd({'@context':'https://schema.org','@type':'FinancialService','name':SITE+' — Love Rai, Mutual Fund Distributor','url':ORIGIN+'/',
-    'description':'Investor education and mutual fund distribution by Love Rai, AMFI Registered Mutual Fund Distributor (ARN-354017), plus Excel toolkits, Windows software and website design.',
+    'description':'Investor education and mutual fund distribution by Love Rai, AMFI Registered Mutual Fund Distributor (ARN-354017), plus free business and budget apps (NSBiz, NSBudget), Excel toolkits, Windows software and website design.',
     'telephone':CFG.whatsapp?'+'+CFG.whatsapp:undefined,'email':CFG.email||undefined,
     'address':{'@type':'PostalAddress','streetAddress':'Sua Road','addressLocality':'Ludhiana','addressRegion':'Punjab','postalCode':'141010','addressCountry':'IN'},
     'areaServed':'IN','openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],'opens':'10:00','closes':'18:00'}],
@@ -599,7 +599,8 @@ function seoBusiness(){
     'hasOfferCatalog':{'@type':'OfferCatalog','name':'Services','itemListElement':[
       ['Mutual fund distribution','KYC, account opening, SIPs, nominations and service requests (ARN-354017).'],
       ['Excel toolkits','Ready-made and custom Excel workbooks for accounting, billing, registers and reports.'],
-      ['Windows software','Signed PowerShell-based Windows utilities such as DeskOrg.'],
+      ['Free software','NSBiz, free GST billing and accounts software (app.niveshsahayak.in), and NSBudget, a free home budget app (budget.niveshsahayak.in).'],
+      ['Windows software','Signed Windows programs such as NSBiz for Windows, DeskOrg and ZEEFA tools.'],
       ['Website design and development','Custom Blogger themes, SEO, AdSense and multi-language websites.']
     ].map(function(x){ return {'@type':'Offer','itemOffered':{'@type':'Service','name':x[0],'description':x[1],'url':ORIGIN+'/p/services.html'}}; })}});
 }
