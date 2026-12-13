@@ -23,7 +23,7 @@ function fillContacts(root){
     if(el.hasAttribute('data-ns-text')) el.textContent=email;
   });
   /* social buttons: copy the ones the theme already drew in the footer */
-  var src=document.querySelectorAll('.ns-footer .ns-social a.ns-social__a');
+  var src=[].filter.call(document.querySelectorAll('.ns-footer .ns-social a.ns-social__a'),function(a){ return !a.closest('.ns-follow--ns'); });
   [].forEach.call(root.querySelectorAll('[data-ns-social]'),function(ph){
     if(!src.length){ ph.hidden=true; return; }
     var labels=ph.getAttribute('data-ns-social')==='labels', wrap=document.createElement('div');
@@ -83,7 +83,7 @@ var TRANSLATE = [           // languages offered through Google auto-translate
 ];
 var LANG_PREFIX = 'lang-';  // post label: lang-hi, lang-pa, lang-bho (English posts need no label)
 var PAIR_PREFIX = 'pair-';  // shared label on every language version of the same article
-var PAGE_SIZE   = 8;
+var PAGE_SIZE   = 7;   // posts per page on Home and topic pages (owner 13 Dec 2026: 7 instead of 8)
 
 /* ------------------------------------------------------------------
    2. TRANSLATIONS of the site's own text (menus, buttons, footer…)
@@ -172,6 +172,7 @@ var T = {
 "An investor-education initiative by Love Rai. Simple explanations of mutual funds, SIPs and goal-based investing for Indian families.":{hi:"लव राय की एक निवेशक-शिक्षा पहल। भारतीय परिवारों के लिए म्यूचुअल फंड, SIP और लक्ष्य-आधारित निवेश की आसान व्याख्या।",pa:"ਲਵ ਰਾਏ ਦੀ ਇੱਕ ਨਿਵੇਸ਼ਕ-ਸਿੱਖਿਆ ਪਹਿਲਕਦਮੀ। ਭਾਰਤੀ ਪਰਿਵਾਰਾਂ ਲਈ ਮਿਊਚੁਅਲ ਫੰਡ, SIP ਅਤੇ ਟੀਚਾ-ਅਧਾਰਿਤ ਨਿਵੇਸ਼ ਦੀ ਸੌਖੀ ਵਿਆਖਿਆ।",bho:"लव राय के एगो निवेशक-शिक्षा पहल। भारतीय परिवार खातिर म्यूचुअल फंड, SIP आ लक्ष्य-आधारित निवेश के आसान समझाइश।"},
 "AMFI Registered MFD · ARN":{hi:"AMFI पंजीकृत MFD · ARN",pa:"AMFI ਰਜਿਸਟਰਡ MFD · ARN",bho:"AMFI रजिस्टर्ड MFD · ARN"},
 "AMFI Registered MFD · ARN-354017":{hi:"AMFI पंजीकृत MFD · ARN-354017",pa:"AMFI ਰਜਿਸਟਰਡ MFD · ARN-354017",bho:"AMFI रजिस्टर्ड MFD · ARN-354017"},
+"Our company pages, for news about NSBiz, NSBudget and our other free tools:":{hi:"हमारे कंपनी पेज, NSBiz, NSBudget और हमारे दूसरे मुफ़्त टूल की ख़बरों के लिए:",pa:"ਸਾਡੇ ਕੰਪਨੀ ਪੇਜ, NSBiz, NSBudget ਅਤੇ ਸਾਡੇ ਹੋਰ ਮੁਫ਼ਤ ਟੂਲਾਂ ਦੀਆਂ ਖ਼ਬਰਾਂ ਲਈ:",bho:"हमनी के कंपनी पेज, NSBiz, NSBudget आ हमनी के दोसर मुफ्त टूल के खबर खातिर:"},
 "Follow Nivesh Sahayak":{hi:"निवेश सहायक को फ़ॉलो करें",pa:"ਨਿਵੇਸ਼ ਸਹਾਇਕ ਨੂੰ ਫਾਲੋ ਕਰੋ",bho:"निवेश सहायक के फॉलो करीं"},
 "Follow Love Rai":{hi:"लव राय को फ़ॉलो करें",pa:"ਲਵ ਰਾਏ ਨੂੰ ਫਾਲੋ ਕਰੋ",bho:"लव राय के फॉलो करीं"},
 "Disclaimer & Disclosures":{hi:"अस्वीकरण और प्रकटीकरण",pa:"ਬੇਦਾਅਵਾ ਅਤੇ ਖੁਲਾਸੇ"},
@@ -1123,6 +1124,24 @@ loadPages(nsMain);
     });
     box.appendChild(w); after.parentNode.insertBefore(box,after.nextSibling);
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
-  setTimeout(add,1500);
+  function groups(){
+    /* pages with Love Rai's labelled buttons (Contact, About): the company's own pages as their own group below them */
+    [].forEach.call(document.querySelectorAll('[data-ns-social="labels"]'),function(ph){
+      if(ph.nextElementSibling && ph.nextElementSibling.classList.contains('ns-follow-ns-page')) return;
+      var g=document.createElement('div'); g.className='ns-follow-ns-page';
+      g.innerHTML='<h3>Follow Nivesh Sahayak</h3><p>Our company pages, for news about NSBiz, NSBudget and our other free tools:</p>';
+      var lw=document.createElement('div'); lw.className='ns-social ns-social--labels';
+      NS.forEach(function(n){
+        var a=document.createElement('a'); a.className='ns-social__a ns-social--'+n[0]; a.href=n[2]; a.target='_blank'; a.rel='noopener';
+        a.title='Nivesh Sahayak on '+n[1]; a.setAttribute('aria-label',a.title);
+        a.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="'+n[3]+'"/></svg><span>'+n[1]+'</span>';
+        lw.appendChild(a);
+      });
+      g.appendChild(lw); ph.parentNode.insertBefore(g,ph.nextSibling);
+    });
+  }
+  function run(){ add(); groups(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  /* page bodies load from GitHub a moment later: check again for a few seconds */
+  var n=0, t=setInterval(function(){ run(); if(++n>12) clearInterval(t); },800);
 })();

@@ -286,3 +286,6 @@ body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .ns-tools .ns-prod__go{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .ns-prod__btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#0d9488;color:#fff!important;font-weight:700;text-decoration:none}
 .ns-prod--bud .ns-prod__btn{background:#d4a017;color:#1f1608!important}.ns-prod__more{font-weight:600}
+
+.ns-follow-ns-page{margin-top:22px}.ns-follow-ns-page h3{margin:0 0 6px}.ns-follow-ns-page p{margin:0 0 12px}
+.ns-follow-ns-page .ns-social--youtube svg{color:#ff0000}
