@@ -107,6 +107,11 @@ var T = {
 "Tax Saving & ELSS":{hi:"टैक्स बचत और ELSS",pa:"ਟੈਕਸ ਬੱਚਤ ਅਤੇ ELSS",bho:"टैक्स बचत आ ELSS"},
 "Goal Planning":{hi:"लक्ष्य योजना",pa:"ਟੀਚਾ ਯੋਜਨਾ",bho:"लक्ष्य के योजना"},
 "Debt Funds":{hi:"डेट फंड",pa:"ਡੈੱਟ ਫੰਡ",bho:"डेट फंड"},
+"Nivesh Sahayak also makes free apps: NSBiz for business accounts and NSBudget for your home budget.":{hi:"निवेश सहायक मुफ़्त ऐप भी बनाता है: बिज़नेस के हिसाब-किताब के लिए NSBiz और घर के बजट के लिए NSBudget।",pa:"ਨਿਵੇਸ਼ ਸਹਾਇਕ ਮੁਫ਼ਤ ਐਪ ਵੀ ਬਣਾਉਂਦਾ ਹੈ: ਬਿਜ਼ਨਸ ਦੇ ਹਿਸਾਬ-ਕਿਤਾਬ ਲਈ NSBiz ਅਤੇ ਘਰ ਦੇ ਬਜਟ ਲਈ NSBudget।",bho:"निवेश सहायक मुफ्त ऐप भी बनावेला: बिजनेस के हिसाब-किताब खातिर NSBiz आ घर के बजट खातिर NSBudget।"},
+"Free apps":{hi:"मुफ़्त ऐप",pa:"ਮੁਫ਼ਤ ਐਪ",bho:"मुफ्त ऐप"},
+"Free NSBiz and NSBudget apps":{hi:"मुफ़्त NSBiz और NSBudget ऐप",pa:"ਮੁਫ਼ਤ NSBiz ਅਤੇ NSBudget ਐਪ",bho:"मुफ्त NSBiz आ NSBudget ऐप"},
+"I also build free apps for business and home budgets: NSBiz and NSBudget.":{hi:"मैं बिज़नेस और घर के बजट के लिए मुफ़्त ऐप भी बनाता हूँ: NSBiz और NSBudget।",pa:"ਮੈਂ ਬਿਜ਼ਨਸ ਅਤੇ ਘਰ ਦੇ ਬਜਟ ਲਈ ਮੁਫ਼ਤ ਐਪ ਵੀ ਬਣਾਉਂਦਾ ਹਾਂ: NSBiz ਅਤੇ NSBudget।",bho:"हम बिजनेस आ घर के बजट खातिर मुफ्त ऐप भी बनाइले: NSBiz आ NSBudget।"},
+"Free software":{hi:"मुफ़्त सॉफ़्टवेयर",pa:"ਮੁਫ਼ਤ ਸਾਫ਼ਟਵੇਅਰ",bho:"मुफ्त सॉफ्टवेयर"},
 "Become an MFD":{hi:"MFD कैसे बनें",pa:"MFD ਕਿਵੇਂ ਬਣੀਏ",bho:"MFD कइसे बनीं"},
 "Investor Awareness":{hi:"निवेशक जागरूकता",pa:"ਨਿਵੇਸ਼ਕ ਜਾਗਰੂਕਤਾ",bho:"निवेशक जागरूकता"},
 "Tax Saving":{hi:"टैक्स बचत",pa:"ਟੈਕਸ ਬੱਚਤ",bho:"टैक्स बचत"},
@@ -1144,4 +1149,40 @@ loadPages(nsMain);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
   /* page bodies load from GitHub a moment later: check again for a few seconds */
   var n=0, t=setInterval(function(){ run(); if(++n>12) clearInterval(t); },800);
+})();
+
+/* Updates after the free apps (owner 13 Dec 2026): Learn menu lists every topic with posts, the home hero mentions NSBiz and
+   NSBudget, the sidebar's About box says so too. Text is added as separate nodes so the language switch still translates it. */
+(function(){
+  function txt(tag,cls,t){ var e=document.createElement(tag); if(cls) e.className=cls; e.textContent=t; return e; }
+  function run(){
+    /* Learn menu: topics added later (Become an MFD, Wealthy, ZFunds) */
+    var dd=document.querySelector('.ns-nav .ns-dd ul');
+    if(dd && !dd.querySelector('[data-ns-more-topic]')){
+      [['Become an MFD','Become an MFD'],['Wealthy','Wealthy'],['ZFunds','ZFunds']].forEach(function(t){
+        var li=document.createElement('li'), a=document.createElement('a'); a.href='/search/label/'+encodeURIComponent(t[0]); a.textContent=t[1];
+        a.setAttribute('data-ns-more-topic',''); li.appendChild(a); dd.appendChild(li);
+      });
+      /* a link to the free apps, set apart from the topics */
+      var li=document.createElement('li'); li.className='ns-dd__sep'; var a=document.createElement('a');
+      a.href=document.body.classList.contains('is-home')?'#free-tools':'/#free-tools'; a.textContent='Free software'; li.appendChild(a); dd.appendChild(li);
+    }
+    /* Home hero */
+    var lead=document.querySelector('.ns-hero .ns-lead');
+    if(lead && !document.querySelector('.ns-hero__apps')){
+      lead.parentNode.insertBefore(txt('p','ns-lead ns-hero__apps','Nivesh Sahayak also makes free apps: NSBiz for business accounts and NSBudget for your home budget.'),lead.nextSibling);
+      var cta=document.querySelector('.ns-hero__cta');
+      if(cta){ var b=txt('a','ns-btn ns-btn--ghost','Free apps'); b.href='#free-tools'; cta.appendChild(b); }
+      var tr=document.querySelector('.ns-hero .ns-trust');
+      if(tr && tr.lastElementChild){ var li2=tr.lastElementChild.cloneNode(true); li2.lastChild.textContent='Free NSBiz and NSBudget apps'; tr.appendChild(li2); }
+    }
+    /* Sidebar About box */
+    var ab=document.querySelector('.ns-aboutbox > p');
+    if(ab && !document.querySelector('.ns-aboutbox__apps')){
+      var p2=txt('p','ns-aboutbox__apps',''); p2.appendChild(document.createTextNode('I also build free apps for business and home budgets: NSBiz and NSBudget.'));
+      ab.parentNode.insertBefore(p2,ab.nextSibling);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  setTimeout(run,1200);
 })();
