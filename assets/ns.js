@@ -172,6 +172,7 @@ var T = {
 "An investor-education initiative by Love Rai. Simple explanations of mutual funds, SIPs and goal-based investing for Indian families.":{hi:"लव राय की एक निवेशक-शिक्षा पहल। भारतीय परिवारों के लिए म्यूचुअल फंड, SIP और लक्ष्य-आधारित निवेश की आसान व्याख्या।",pa:"ਲਵ ਰਾਏ ਦੀ ਇੱਕ ਨਿਵੇਸ਼ਕ-ਸਿੱਖਿਆ ਪਹਿਲਕਦਮੀ। ਭਾਰਤੀ ਪਰਿਵਾਰਾਂ ਲਈ ਮਿਊਚੁਅਲ ਫੰਡ, SIP ਅਤੇ ਟੀਚਾ-ਅਧਾਰਿਤ ਨਿਵੇਸ਼ ਦੀ ਸੌਖੀ ਵਿਆਖਿਆ।",bho:"लव राय के एगो निवेशक-शिक्षा पहल। भारतीय परिवार खातिर म्यूचुअल फंड, SIP आ लक्ष्य-आधारित निवेश के आसान समझाइश।"},
 "AMFI Registered MFD · ARN":{hi:"AMFI पंजीकृत MFD · ARN",pa:"AMFI ਰਜਿਸਟਰਡ MFD · ARN",bho:"AMFI रजिस्टर्ड MFD · ARN"},
 "AMFI Registered MFD · ARN-354017":{hi:"AMFI पंजीकृत MFD · ARN-354017",pa:"AMFI ਰਜਿਸਟਰਡ MFD · ARN-354017",bho:"AMFI रजिस्टर्ड MFD · ARN-354017"},
+"Follow Nivesh Sahayak":{hi:"निवेश सहायक को फ़ॉलो करें",pa:"ਨਿਵੇਸ਼ ਸਹਾਇਕ ਨੂੰ ਫਾਲੋ ਕਰੋ",bho:"निवेश सहायक के फॉलो करीं"},
 "Follow Love Rai":{hi:"लव राय को फ़ॉलो करें",pa:"ਲਵ ਰਾਏ ਨੂੰ ਫਾਲੋ ਕਰੋ",bho:"लव राय के फॉलो करीं"},
 "Disclaimer & Disclosures":{hi:"अस्वीकरण और प्रकटीकरण",pa:"ਬੇਦਾਅਵਾ ਅਤੇ ਖੁਲਾਸੇ"},
 "Investor resources":{hi:"निवेशक संसाधन",pa:"ਨਿਵੇਸ਼ਕ ਸਰੋਤ",bho:"निवेशक संसाधन"},
@@ -1106,4 +1107,31 @@ loadPages(nsMain);
     put('name','description',d); put('property','og:description',d); put('name','twitter:description',d);
     [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'),function(s){ try{ var o=JSON.parse(s.text); if(o && o['@type']==='BlogPosting'){ o.description=d; s.text=JSON.stringify(o); } }catch(e){} });
   }).catch(function(){});
+})();
+
+/* Follow Nivesh Sahayak: the company's own handles beside "Follow Love Rai" in the footer (owner 13 Dec 2026).
+   Same round buttons as the theme's; added here so no theme upload is needed. */
+(function(){
+  var NS=[
+  ['facebook','Facebook','https://www.facebook.com/niveshsahayakin','M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v1.7H7.5v3.2h2.8V22h3.7v-10.3h2.8l.4-3.2H14z'],
+  ['instagram','Instagram','https://www.instagram.com/niveshsahayakin/','M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.8a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17.8 5.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7.4c-.1-1.6-.4-3-1.6-4.2S17.7 1.7 16.1 1.6C14.4 1.5 9.6 1.5 7.9 1.6 6.3 1.7 4.9 2 3.7 3.2S2.1 5.8 2 7.4c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.2zm-2.1 10.1a3.2 3.2 0 0 1-1.8 1.8c-1.2.5-4.2.4-5.6.4s-4.4.1-5.6-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.2-.4-4.2-.4-5.6s-.1-4.4.4-5.6a3.2 3.2 0 0 1 1.8-1.8c1.2-.5 4.2-.4 5.6-.4s4.4-.1 5.6.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.2.4 4.2.4 5.6s.1 4.4-.4 5.6z'],
+  ['linkedin','LinkedIn','https://www.linkedin.com/company/niveshsahayakin/','M6.9 21.5H2.8V8.8h4.1v12.7zM4.8 7a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8zm16.7 14.5h-4.1v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3v6.3H8.8V8.8h3.9v1.7h.1c.5-1 1.9-2.1 3.8-2.1 4.1 0 4.9 2.7 4.9 6.2v6.9z'],
+  ['x','X','https://x.com/niveshsahayakin','M17.8 2.5h3.2l-7 8 8.2 10.9h-6.4l-5-6.6-5.8 6.6H1.8l7.5-8.6L1.4 2.5H8l4.5 6 5.3-6zm-1.1 17h1.8L7.4 4.3H5.5l11.2 15.2z'],
+  ['youtube','YouTube','https://www.youtube.com/@niveshsahayakin','M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z']];
+  function add(){
+    var foot=document.querySelector('.ns-footer'); if(!foot || foot.querySelector('.ns-follow--ns')) return;
+    var after=foot.querySelector('.ns-follow')||foot.querySelector('.ns-arn'); if(!after) return;
+    var box=document.createElement('div'); box.className='ns-follow ns-follow--ns';
+    var t=document.createElement('span'); t.className='ns-follow__title'; t.textContent='Follow Nivesh Sahayak'; box.appendChild(t);
+    var w=document.createElement('div'); w.className='ns-social';
+    NS.forEach(function(n){
+      var a=document.createElement('a'); a.className='ns-social__a ns-social--'+n[0]; a.href=n[2]; a.target='_blank'; a.rel='noopener';
+      a.title='Nivesh Sahayak on '+n[1]; a.setAttribute('aria-label',a.title);
+      a.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="'+n[3]+'"/></svg>';
+      w.appendChild(a);
+    });
+    box.appendChild(w); after.parentNode.insertBefore(box,after.nextSibling);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+  setTimeout(add,1500);
 })();

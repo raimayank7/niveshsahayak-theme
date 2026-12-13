@@ -268,3 +268,8 @@ body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .ns-tg ul.ns-tg__long:has(.ns-tg__main):not(.is-open) li:nth-child(n+8){display:none}
   .ns-tg__more{display:block;width:100%;margin-top:8px;min-height:44px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--primary);font:inherit;font-weight:700;cursor:pointer}
 }
+
+/* Follow Nivesh Sahayak in the footer (owner 13 Dec 2026) */
+.ns-follow--ns{margin-top:18px}
+.ns-follow--ns .ns-social__a:hover,.ns-follow--ns .ns-social__a:focus-visible{color:#fff}
+.ns-follow--ns .ns-social--youtube:hover,.ns-follow--ns .ns-social--youtube:focus-visible{background:#ff0000;border-color:#ff0000}
