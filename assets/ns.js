@@ -996,62 +996,53 @@ loadPages(nsMain);
   add('apple-touch-icon', B + 'apple-touch-icon.png', '180x180');
 })();
 
-/* Home page (user test 2026-11-05, #25): a section listing the free Nivesh Sahayak business tools (the home linked only a few
-   of them) and a clearer tab title. Tool names stay in English: they are the names on the tools themselves. */
+/* Home page: a short introduction to our two free apps, NSBiz and NSBudget (owner 13 Dec 2026: the full tool grid "looks
+   awkward and takes too much space"). Each card says what it is, who it is for and what it does, with one button. */
 ;(function () {
   if (!document.body.classList.contains('is-home')) return;
   var pref = null; try { pref = localStorage.getItem('ns-lang'); } catch (e) {}
   var lang = pref === 'hi' || pref === 'pa' || pref === 'bho' ? pref : 'en';
-  var S = {
-    en: ['Free business software', 'NSBiz and its tools for bills, GST and accounts, free forever. No login: your data stays in your own browser.', 'Open NSBiz, the full software',
-      ['Bills and documents', 'Money and accounts', 'GST and tax', 'Shop, stock and staff', 'For your trade', 'Websites']],
-    hi: ['मुफ़्त बिज़नेस सॉफ़्टवेयर', 'NSBiz और उसके टूल: बिल, जीएसटी और हिसाब-किताब, हमेशा मुफ़्त। कोई लॉगिन नहीं: आपका डेटा आपके अपने ब्राउज़र में रहता है।', 'NSBiz खोलें, पूरा सॉफ़्टवेयर',
-      ['बिल और डॉक्यूमेंट', 'पैसा और अकाउंट', 'जीएसटी और टैक्स', 'दुकान, स्टॉक और स्टाफ़', 'आपके कारोबार के लिए', 'वेबसाइट']],
-    pa: ['ਮੁਫ਼ਤ ਬਿਜ਼ਨੈਸ ਸਾਫ਼ਟਵੇਅਰ', 'NSBiz ਅਤੇ ਇਸ ਦੇ ਟੂਲ: ਬਿੱਲ, ਜੀਐਸਟੀ ਅਤੇ ਹਿਸਾਬ-ਕਿਤਾਬ, ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ। ਕੋਈ ਲਾਗਇਨ ਨਹੀਂ: ਤੁਹਾਡਾ ਡਾਟਾ ਤੁਹਾਡੇ ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।', 'NSBiz ਖੋਲ੍ਹੋ, ਪੂਰਾ ਸਾਫ਼ਟਵੇਅਰ',
-      ['ਬਿੱਲ ਅਤੇ ਡਾਕੂਮੈਂਟ', 'ਪੈਸਾ ਅਤੇ ਅਕਾਊਂਟ', 'ਜੀਐਸਟੀ ਅਤੇ ਟੈਕਸ', 'ਦੁਕਾਨ, ਸਟਾਕ ਅਤੇ ਸਟਾਫ਼', 'ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਲਈ', 'ਵੈੱਬਸਾਈਟ']],
-    bho: ['मुफ्त बिजनेस सॉफ्टवेयर', 'NSBiz आ ओकर टूल: बिल, जीएसटी आ हिसाब-किताब, हमेशा मुफ्त। कवनो लॉगिन ना: रउआ डेटा रउए ब्राउजर में रहेला।', 'NSBiz खोलीं, पूरा सॉफ्टवेयर',
-      ['बिल आ डॉक्यूमेंट', 'पइसा आ अकाउंट', 'जीएसटी आ टैक्स', 'दोकान, स्टॉक आ स्टाफ', 'रउआ कारोबार खातिर', 'वेबसाइट']]
+  var T = {
+    en: { h: 'Free software from Nivesh Sahayak', p: 'Two free apps that work in your browser. No login and no fees: your data stays on your own device.',
+      who: 'For', open1: 'Open NSBiz', open2: 'Install NSBudget', all: 'See all NSBiz tools',
+      biz: ['Business software for shops, traders, factories and accountants', 'Small businesses, traders, manufacturers, service providers and their accountants.',
+        ['GST invoices, quotations, challans and receipts', 'Parties, stock, cash and bank books', 'GSTR-1, GSTR-3B and e-way bill files', 'Profit and loss, balance sheet and Tally export']],
+      bud: ['A private home budget app for your phone', 'Families and anyone who wants to know where their money goes.',
+        ['Note spending and income in a few taps', 'Budgets, bills and saving goals', 'Clear monthly reports', 'Works offline, entries stay on your phone']] },
+    hi: { h: 'निवेश सहायक के मुफ़्त सॉफ़्टवेयर', p: 'ब्राउज़र में चलने वाले दो मुफ़्त ऐप। न लॉगिन, न फ़ीस: आपका डेटा आपके अपने डिवाइस पर रहता है।',
+      who: 'किसके लिए', open1: 'NSBiz खोलें', open2: 'NSBudget इंस्टॉल करें', all: 'NSBiz के सभी टूल देखें',
+      biz: ['दुकान, व्यापारी, फ़ैक्टरी और अकाउंटेंट के लिए बिज़नेस सॉफ़्टवेयर', 'छोटे कारोबार, व्यापारी, मैन्युफ़ैक्चरर, सर्विस देने वाले और उनके अकाउंटेंट।',
+        ['जीएसटी इनवॉइस, कोटेशन, चालान और रसीद', 'पार्टी, स्टॉक, कैश और बैंक बुक', 'GSTR-1, GSTR-3B और ई-वे बिल फ़ाइल', 'प्रॉफ़िट एंड लॉस, बैलेंस शीट और Tally एक्सपोर्ट']],
+      bud: ['आपके फ़ोन के लिए निजी घरेलू बजट ऐप', 'परिवार और हर वह व्यक्ति जो जानना चाहता है कि पैसा कहाँ जाता है।',
+        ['कुछ टैप में ख़र्च और कमाई लिखें', 'बजट, बिल और बचत के लक्ष्य', 'साफ़ महीने की रिपोर्ट', 'बिना इंटरनेट चलता है, एंट्री आपके फ़ोन पर रहती है']] },
+    pa: { h: 'ਨਿਵੇਸ਼ ਸਹਾਇਕ ਦੇ ਮੁਫ਼ਤ ਸਾਫ਼ਟਵੇਅਰ', p: 'ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਣ ਵਾਲੇ ਦੋ ਮੁਫ਼ਤ ਐਪ। ਨਾ ਲਾਗਇਨ, ਨਾ ਫ਼ੀਸ: ਤੁਹਾਡਾ ਡਾਟਾ ਤੁਹਾਡੇ ਆਪਣੇ ਡਿਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦਾ ਹੈ।',
+      who: 'ਕਿਸ ਲਈ', open1: 'NSBiz ਖੋਲ੍ਹੋ', open2: 'NSBudget ਇੰਸਟਾਲ ਕਰੋ', all: 'NSBiz ਦੇ ਸਾਰੇ ਟੂਲ ਵੇਖੋ',
+      biz: ['ਦੁਕਾਨ, ਵਪਾਰੀ, ਫ਼ੈਕਟਰੀ ਅਤੇ ਅਕਾਊਂਟੈਂਟ ਲਈ ਬਿਜ਼ਨੈਸ ਸਾਫ਼ਟਵੇਅਰ', 'ਛੋਟੇ ਕਾਰੋਬਾਰ, ਵਪਾਰੀ, ਮੈਨੂਫ਼ੈਕਚਰਰ, ਸਰਵਿਸ ਦੇਣ ਵਾਲੇ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਅਕਾਊਂਟੈਂਟ।',
+        ['ਜੀਐਸਟੀ ਇਨਵੌਇਸ, ਕੋਟੇਸ਼ਨ, ਚਲਾਨ ਅਤੇ ਰਸੀਦ', 'ਪਾਰਟੀ, ਸਟਾਕ, ਕੈਸ਼ ਅਤੇ ਬੈਂਕ ਬੁੱਕ', 'GSTR-1, GSTR-3B ਅਤੇ ਈ-ਵੇ ਬਿੱਲ ਫ਼ਾਈਲ', 'ਪ੍ਰਾਫ਼ਿਟ ਐਂਡ ਲਾਸ, ਬੈਲੇਂਸ ਸ਼ੀਟ ਅਤੇ Tally ਐਕਸਪੋਰਟ']],
+      bud: ['ਤੁਹਾਡੇ ਫ਼ੋਨ ਲਈ ਨਿੱਜੀ ਘਰੇਲੂ ਬਜਟ ਐਪ', 'ਪਰਿਵਾਰ ਅਤੇ ਹਰ ਉਹ ਵਿਅਕਤੀ ਜੋ ਜਾਣਨਾ ਚਾਹੁੰਦਾ ਹੈ ਕਿ ਪੈਸਾ ਕਿੱਥੇ ਜਾਂਦਾ ਹੈ।',
+        ['ਕੁਝ ਟੈਪ ਵਿੱਚ ਖ਼ਰਚ ਅਤੇ ਕਮਾਈ ਲਿਖੋ', 'ਬਜਟ, ਬਿੱਲ ਅਤੇ ਬਚਤ ਦੇ ਟੀਚੇ', 'ਸਾਫ਼ ਮਹੀਨੇ ਦੀ ਰਿਪੋਰਟ', 'ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਚੱਲਦਾ ਹੈ, ਐਂਟਰੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ']] },
+    bho: { h: 'निवेश सहायक के मुफ्त सॉफ्टवेयर', p: 'ब्राउजर में चले वाला दू गो मुफ्त ऐप। ना लॉगिन, ना फीस: रउआ डेटा रउआ आपन डिवाइस पर रहेला।',
+      who: 'केकरा खातिर', open1: 'NSBiz खोलीं', open2: 'NSBudget इंस्टॉल करीं', all: 'NSBiz के सब टूल देखीं',
+      biz: ['दोकान, बेपारी, फैक्टरी आ अकाउंटेंट खातिर बिजनेस सॉफ्टवेयर', 'छोट कारोबार, बेपारी, मैन्युफैक्चरर, सर्विस देवे वाला आ उनकर अकाउंटेंट।',
+        ['जीएसटी इनवॉइस, कोटेशन, चालान आ रसीद', 'पार्टी, स्टॉक, कैश आ बैंक बुक', 'GSTR-1, GSTR-3B आ ई-वे बिल फाइल', 'प्रॉफिट एंड लॉस, बैलेंस शीट आ Tally एक्सपोर्ट']],
+      bud: ['रउआ फोन खातिर निजी घरेलू बजट ऐप', 'परिवार आ हर ऊ आदमी जे जाने चाहत बा कि पइसा कहाँ जाता।',
+        ['कुछ टैप में खरचा आ कमाई लिखीं', 'बजट, बिल आ बचत के लक्ष्य', 'साफ महीना के रिपोर्ट', 'बिना इंटरनेट चलेला, एंट्री रउआ फोन पर रहेला']] }
   }[lang];
-  /* Every live tool (checked against the 71 NS sites, 22 Nov 2026). [address, name]; an address with a dot or slash is used as it is. */
-  var G = [
-    [['app', 'NSBiz (full software)'], ['app.niveshsahayak.in/desktop/', 'NSBiz for Windows'], ['billing', 'GST Invoice'], ['quotation', 'Quotation and Estimate'], ['proforma', 'Proforma Invoice'],
-      ['sales-order', 'Sales Order'], ['challan', 'Delivery Challan'], ['cash-memo', 'Cash Memo'], ['credit-note', 'Credit Note'], ['debit-note', 'Debit Note'],
-      ['export-invoice', 'Export Invoice'], ['self-invoice', 'Self Invoice (RCM)'], ['purchase-order', 'Purchase Order'], ['receipt', 'Receipt'], ['voucher', 'Payment Voucher'],
-      ['price-list', 'Price List'], ['barcode', 'Barcode Labels']],
-    [['khata', 'Khata Book'], ['cash-book', 'Cash Book'], ['expenses', 'Expenses'], ['purchase', 'Purchase Register'], ['cheque', 'Cheque Register'], ['bank-reco', 'Bank Reconciliation'],
-      ['petty-cash', 'Petty Cash'], ['profit-loss', 'Profit and Loss'], ['tally', 'Tally Export'], ['ca', 'Accountant Viewer'], ['learn', 'Learn Accounting']],
-    [['gstr1', 'GSTR-1'], ['gstr3b', 'GSTR-3B'], ['gstr2b', 'GSTR-2B Match'], ['cmp08', 'CMP-08'], ['e-invoice', 'E-invoice'], ['eway-bill', 'E-way Bill'], ['gstin', 'GSTIN Check'],
-      ['hsn', 'HSN Finder'], ['gst-calendar', 'GST Calendar'], ['tds', 'TDS Calculator'], ['declaration', 'Declarations (Form 127)'], ['file', 'Which Form to File']],
-    [['pos', 'Shop POS'], ['stock', 'Stock Register'], ['salary-slip', 'Salary Slip'], ['rent-receipt', 'Rent Receipt'], ['calc', 'Business Calculators']],
-    [['restaurant', 'Restaurant'], ['pharmacy', 'Pharmacy'], ['clinic', 'Clinic'], ['salon', 'Salon, Gym, Coaching'], ['hotel', 'Hotel'], ['garment', 'Garment Shop'],
-      ['jewellery', 'Jewellery'], ['garage', 'Garage'], ['job-card', 'Job Card'], ['amc', 'AMC Contracts'], ['contractor-bill', 'Contractor RA Bill'], ['bilty', 'Bilty (Transport)'],
-      ['tripsheet', 'Trip Sheet'], ['mandi', 'Mandi'], ['petrol', 'Petrol Pump'], ['dairy', 'Dairy'], ['subscribers', 'Monthly Subscribers'], ['rent', 'Landlords'],
-      ['fees', 'Student Fees'], ['fee-receipt', 'Fee Receipt'], ['marketplace', 'Online Sellers']],
-    [['designs', 'Website Designs'], ['bio', 'Bio Pages']]
-  ];
-  var SV = function (d) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
-  var ICONS = [SV('<path d="M6 2h9l3 3v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>'), SV('<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h2M2 10h20"/>'),
-    SV('<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>'), SV('<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),
-    SV('<path d="M14 7l3-3 3 3-3 3"/><path d="M17 4v6"/><path d="M3 21l7-7"/><path d="M6 11l7 7"/>'), SV('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>')];
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function url(a) { return 'https://' + (/[.\/]/.test(a) ? a : a + '.niveshsahayak.in/'); }
-  var h = '<section class="ns-tools" id="free-tools" aria-labelledby="ns-tools-h"><div class="ns-wrap"><h2 id="ns-tools-h">' + esc(S[0]) + '</h2><p>' + esc(S[1]) + '</p>' +
-    G.map(function (g, i) {
-      /* UI pass 4 Dec 2026: one colour and line icon per group, tool count, equal card heights, a chevron, NSBiz as the main card,
-         long groups fold to 8 cards on phones with a Show all button. */
-      var more = { en: 'Show all', hi: 'सभी देखें', pa: 'ਸਾਰੇ ਵੇਖੋ', bho: 'सब देखीं' }[lang];
-      return '<div class="ns-tg ns-tg--' + i + '"><h3><span class="ns-tg__ic" aria-hidden="true">' + ICONS[i] + '</span>' + esc(S[3][i]) +
-        ' <span class="ns-tg__n">' + g.length + '</span></h3><ul' + (g.length > 8 ? ' class="ns-tg__long"' : '') + '>' +
-        g.map(function (x, k) { return '<li' + (x[0] === 'app' ? ' class="ns-tg__main"' : '') + '><a href="' + url(x[0]) + '"><span>' + esc(x[1]) + '</span></a></li>'; }).join('') +
-        '</ul>' + (g.length > 8 ? '<button type="button" class="ns-tg__more" aria-expanded="false">' + esc(more) + ' (' + g.length + ')</button>' : '') + '</div>';
-    }).join('') +
-    '<p class="ns-tools__all"><a href="https://app.niveshsahayak.in/">' + esc(S[2]) + ' →</a></p></div></section>';
+  function card(k, name, img, d, href, btn, extra) {
+    return '<article class="ns-prod ns-prod--' + k + '"><div class="ns-prod__top"><img src="' + img + '" alt="" width="56" height="56" decoding="async"><div><h3>' + name + '</h3><p class="ns-prod__tag">' + esc(d[0]) + '</p></div></div>' +
+      '<p class="ns-prod__who"><strong>' + esc(T.who) + ':</strong> ' + esc(d[1]) + '</p><ul>' + d[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<p class="ns-prod__go"><a class="ns-prod__btn" href="' + href + '">' + esc(btn) + ' →</a>' + (extra || '') + '</p></article>';
+  }
+  var h = '<section class="ns-tools ns-prods" id="free-tools" aria-labelledby="ns-tools-h"><div class="ns-wrap"><h2 id="ns-tools-h">' + esc(T.h) + '</h2><p>' + esc(T.p) + '</p><div class="ns-prods__grid">' +
+    card('biz', 'NSBiz', 'https://app.niveshsahayak.in/icons/icon-192.png', T.biz, 'https://app.niveshsahayak.in/', T.open1, '<a class="ns-prod__more" href="https://help.niveshsahayak.in/app/all-tools-by-job/">' + esc(T.all) + '</a>') +
+    card('bud', 'NSBudget', 'https://budget.niveshsahayak.in/app/icon-192.png', T.bud, 'https://budget.niveshsahayak.in/', T.open2) +
+    '</div></div></section>';
   function add() {
     if (document.getElementById('free-tools')) return;
-    setTimeout(function () { [].forEach.call(document.querySelectorAll('#free-tools .ns-tg__more'), function (b) { b.onclick = function () { var o = b.previousElementSibling.classList.toggle('is-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.hidden = o; }; }); }, 0);
     var at = document.getElementById('invest') || document.querySelector('footer.ns-footer');
     if (at) at.insertAdjacentHTML('beforebegin', h);
-    if (/^Nivesh Sahayak$/.test(document.title.trim())) document.title = 'Nivesh Sahayak: Investment Guides and Free GST Billing Software';
+    if (/^Nivesh Sahayak$/.test(document.title.trim())) document.title = 'Nivesh Sahayak: Investment Guides and Free Business and Budget Apps';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
