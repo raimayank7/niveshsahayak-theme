@@ -294,3 +294,8 @@ body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .ns-hero .ns-hero__apps{margin-top:12px;font-size:.95em}
 .ns-dd li.ns-dd__sep{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
 .ns-aboutbox .ns-aboutbox__apps{margin-top:0}
+
+/* Posts that carry their own note (the GST and business articles of Dec 2026): show that note only, not the theme's
+   mutual fund box under it; the post's own box is a plain block (it shares the class name). Owner 18 Dec 2026. */
+.post-body .ns-disclaimer{display:block}
+.post-body:has(.ns-disclaimer) ~ .ns-disclaimer{display:none}
