@@ -412,3 +412,5 @@ body a.ns-fab svg{width:24px!important;height:24px!important}
   body.has-fab .ns-totop,body .has-fab .ns-totop{bottom:64px}
   body a.ns-fab svg{width:22px!important;height:22px!important}
 }
+
+body.ns-three .ns-left .ns-toc ol *{font-size:inherit!important}
