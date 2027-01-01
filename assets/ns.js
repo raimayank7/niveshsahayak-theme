@@ -1210,3 +1210,7 @@ loadPages(nsMain);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
   if(mq.addEventListener) mq.addEventListener('change',place);
 })();
+
+/* on phones and tablets the contents list starts folded, so the article is near the top */
+(function(){var n=0;function f(){var t=document.querySelector('.is-post .ns-toc');if(t){if(window.innerWidth<1041)t.open=false;}else if(n++<20)setTimeout(f,250);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})();

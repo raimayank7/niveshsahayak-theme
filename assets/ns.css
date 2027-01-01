@@ -317,3 +317,21 @@ body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  body.ns-three .ns-article{background:none;border:0;box-shadow:none;padding:0}
  body.ns-three .ns-article>*{max-width:880px;margin-left:auto;margin-right:auto}
 }
+
+/* Blog posts below the three-column width: same open style as the help pages */
+@media (max-width:1279px){
+ .is-post .ns-article{background:none;border:0;box-shadow:none;padding:0}
+ .is-post .ns-layout{padding-top:22px}
+}
+@media (max-width:600px){
+ .is-post .ns-crumbs__cur,.is-post .ns-crumbs span:nth-last-of-type(2){display:none}
+}
+
+/* Blog post text grows smoothly with the screen: small phone to large monitor; rem part keeps browser zoom working */
+.is-post .ns-prose{font-size:clamp(1.03rem,.96rem + .22vw,1.25rem);line-height:1.75}
+.is-post .ns-article__title{font-size:clamp(1.6rem,1rem + 2.2vw,2.9rem)}
+.is-post .ns-prose h2{font-size:clamp(1.35rem,1.1rem + .9vw,1.9rem)}
+.is-post .ns-prose h3{font-size:clamp(1.17rem,1.02rem + .6vw,1.45rem)}
+.is-post .ns-prose h4{font-size:clamp(1.08rem,1rem + .3vw,1.25rem)}
+.is-post .ns-prose table{font-size:clamp(.9rem,.82rem + .25vw,1.05rem)}
+body.ns-three .ns-left .ns-toc ol{font-size:clamp(.86rem,.7rem + .24vw,1rem)}
