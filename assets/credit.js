@@ -26,7 +26,7 @@
     '.ns-credit b{font-weight:700;background:linear-gradient(#F5A524,#F5A524) 0 100%/100% 1.5px no-repeat;padding-bottom:1px;transition:background-size .2s}' +
     '.ns-credit:hover b,.ns-credit:focus-visible b{background-size:100% 100%;color:#0B3B5B}' +
     '.ns-credit:focus-visible{outline:2px solid #F5A524;outline-offset:3px;border-radius:4px}' +
-    '@media (max-width:380px){.ns-credit{white-space:normal}}' +
+    '@media (max-width:480px){.ns-credit,a.ns-credit{white-space:normal;flex-wrap:wrap;justify-content:center;max-width:100%}.ns-want{white-space:normal}}' +
     '.ns-want{color:inherit!important;font:inherit;font-size:.92em;opacity:1;text-decoration:underline dotted!important;text-underline-offset:3px;margin-left:.6em;white-space:nowrap;display:inline-block;padding:12px 0;margin-top:-12px;margin-bottom:-12px}' +   /* audit B 4 Dec: 40 px tall tap area, text does not move */
     '.ns-want:hover,.ns-want:focus-visible{opacity:1;text-decoration-style:solid!important}' +
     '@media (prefers-reduced-motion:reduce){.ns-credit b{transition:none}}';
