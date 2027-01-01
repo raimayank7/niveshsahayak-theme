@@ -428,8 +428,8 @@ function topicsOf(cats){ return cats.filter(function(c){ return c.indexOf(LANG_P
 // An English post without a pair- label pairs with translations labelled pair-<its address>, e.g. pair-is-wealthy-legit-for-mutual-fund
 // (translations made later can't add a label to the live English post).
 function pairOf(cats,url){ for(var i=0;i<cats.length;i++) if(cats[i].indexOf(PAIR_PREFIX)===0) return cats[i];
-  var m=postLangOf(cats)==='en' && /\/([^/]+)\.html/.exec(url||''); return m ? PAIR_PREFIX+m[1] : null; }
-function normUrl(u){ return (u||'').replace(/^https?:\/\/[^/]+/,'').replace(/[?#].*$/,'').replace(/\.html.*$/,'.html'); }
+  var m=postLangOf(cats)==='en' && /\/([^/?#]+?)(?:\.html)?(?:[?#].*)?$/.exec(url||''); return m ? PAIR_PREFIX+m[1] : null; }
+function normUrl(u){ return (u||'').replace(/^https?:\/\/[^/]+/,'').replace(/[?#].*$/,'').replace(/\.html.*$/,''); }
 
 function loadIndex(){
   var CK='ns-lang-index-v4';
@@ -589,7 +589,7 @@ function seoArticle(idx,me){
 function seoBusiness(){
   var CFG=window.NS_CONFIG||{};   // phone and email come from the theme settings, not from this public file
   var path=location.pathname;
-  if(!(body.classList.contains('is-home') || /\/p\/(about|contact|services)\.html$/.test(path))) return;
+  if(!(body.classList.contains('is-home') || /\/p\/(about|contact|services)(\.html)?$/.test(path))) return;
   addLd({'@context':'https://schema.org','@type':'FinancialService','name':SITE+' — Love Rai, Mutual Fund Distributor','url':ORIGIN+'/',
     'description':'Investor education and mutual fund distribution by Love Rai, AMFI Registered Mutual Fund Distributor (ARN-354017), plus free business and budget apps (NSBiz, NSBudget), Excel toolkits, Windows software and website design.',
     'telephone':CFG.whatsapp?'+'+CFG.whatsapp:undefined,'email':CFG.email||undefined,
@@ -857,7 +857,7 @@ var footer=document.querySelector('footer.ns-footer');
 if(body.classList.contains('is-home') && footer) footer.insertAdjacentHTML('beforebegin',section(false));
 
 // 2) Contact page: section at the top of the page content
-if(/\/p\/contact\.html$/.test(path)){
+if(/\/p\/contact(\.html)?$/.test(path)){
   var main=document.querySelector('.ns-content');
   if(main) main.insertAdjacentHTML('afterbegin',section(true));
 }
@@ -1097,10 +1097,10 @@ loadPages(nsMain);
    theme head has none, so posts got no meta description at all. Google renders this script and reads the tag.
    Texts: assets/data/post-desc.json (path -> description). A search description typed in Blogger always wins. */
 (function(){
-  var p=location.pathname; if(!/^\/\d{4}\/\d{2}\/[^\/]+\.html$/.test(p)) return;
+  var p=location.pathname; if(!/^\/\d{4}\/\d{2}\/[^\/]+$/.test(p)) return;
   var m=document.querySelector('meta[name=description]'); if(m && (m.getAttribute('content')||'').trim()) return;
   fetch('https://assets.niveshsahayak.in/assets/data/post-desc.json',{cache:'force-cache'}).then(function(r){return r.ok?r.json():{};}).then(function(map){
-    var d=map[p]; if(!d) return;
+    var d=map[p]||map[p+'.html']; if(!d) return;
     function put(attr,key,val){ var e=document.head.querySelector('meta['+attr+'="'+key+'"]'); if(!e){ e=document.createElement('meta'); e.setAttribute(attr,key); document.head.appendChild(e); } e.setAttribute('content',val); }
     put('name','description',d); put('property','og:description',d); put('name','twitter:description',d);
     [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'),function(s){ try{ var o=JSON.parse(s.text); if(o && o['@type']==='BlogPosting'){ o.description=d; s.text=JSON.stringify(o); } }catch(e){} });
