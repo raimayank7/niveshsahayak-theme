@@ -446,6 +446,20 @@ body .ns-pages a{display:block;min-height:0;padding:4px 0;font-size:.84rem;color
 .ns-partner strong{font-size:15px;color:var(--ink)}
 .ns-partner__cta{font-weight:700;color:var(--primary)}
 .ns-partner small{font-size:11.5px;color:var(--muted)}
-.ns-grid>.ns-partner{grid-column:1/-1}
 .ns-partner--wide{margin:28px 0}
-@media (min-width:640px){ .ns-partner--grid a,.ns-partner--wide a{flex-direction:row;align-items:center} .ns-partner--grid img,.ns-partner--wide img{width:44%} }
+@media (min-width:640px){ .ns-partner--wide a{flex-direction:row;align-items:center} .ns-partner--wide img{width:44%} }
+
+.ns-partner-card .ns-chip{align-self:flex-start}
+.ns-partner-card .ns-partner__note{font-size:11.5px;color:var(--muted);line-height:1.4}
+.ns-partner-card .ns-meta{gap:10px;justify-content:space-between;align-items:flex-end}
+.ns-partner-card .ns-more{white-space:nowrap;text-decoration:none}
+/* contents list and the card under it stay on screen together */
+body.ns-three .ns-left__stick{position:sticky;top:104px;display:flex;flex-direction:column;gap:14px}
+body.ns-three .ns-left__stick .ns-left__box{position:static;max-height:calc(100vh - 430px);min-height:170px}
+.ns-partner--left .ns-partner__body{padding:10px 14px;gap:4px}
+@media (max-height:640px){ .ns-partner--left img{display:none} body.ns-three .ns-left__stick .ns-left__box{max-height:calc(100vh - 310px)} }
+/* infinite scroll: a round button above the other two */
+.ns-scrollfab{position:fixed;z-index:40;right:14px;bottom:calc(128px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-lg)}
+.ns-scrollfab[aria-pressed="true"]{background:#157a3c;border-color:#157a3c;color:#fff}
+@media (min-width:1041px){ .ns-scrollfab{width:40px;height:40px;bottom:112px} }
+body.ns-atend .ns-scrollfab{opacity:0;visibility:hidden;pointer-events:none}

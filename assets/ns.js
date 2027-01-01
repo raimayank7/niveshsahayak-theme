@@ -513,18 +513,10 @@ function allArticles(grid,idx){
     doc.dispatchEvent(new CustomEvent('ns-cards'));
   }
   function near(){ if(on && shown<list.length && foot.getBoundingClientRect().top < window.innerHeight+600){ add(); setTimeout(near,60); } }
-  var box=doc.createElement('div'); box.className='ns-box ns-scrollbox';
-  box.innerHTML='<button type="button" role="switch" class="ns-switch"><span class="ns-switch__ic" aria-hidden="true">\u221e</span><span>'+esc(tr('Infinite scroll')||'Infinite scroll')+'</span><span class="ns-switch__knob" aria-hidden="true"></span></button>';
-  var sw=box.querySelector('button');
-  function paint(){ sw.setAttribute('aria-checked',on?'true':'false'); btn.hidden=on||shown>=list.length; }
+  var sw=doc.createElement('button'); sw.type='button'; sw.className='ns-scrollfab'; sw.textContent='\u221e';
+  function paint(){ var t=(tr('Infinite scroll')||'Infinite scroll')+': '+(on?'on':'off'); sw.setAttribute('aria-pressed',on?'true':'false'); sw.setAttribute('aria-label',t); sw.title=t; btn.hidden=on||shown>=list.length; }
   sw.onclick=function(){ on=!on; try{ localStorage.setItem('ns-infinite',on?'1':'0'); }catch(e){} paint(); near(); };
-  btn.onclick=add;
-  var side=doc.querySelector('.ns-side');
-  function put(){
-    if(window.innerWidth>=1041 && side){ [].forEach.call(side.children,function(c){ if(c!==box && !c.querySelector('.widget.Label')) c.style.display='none'; }); side.insertBefore(box,side.firstChild); }
-    else grid.parentNode.insertBefore(box,grid);
-  }
-  put(); window.addEventListener('resize',put);
+  btn.onclick=add; doc.body.appendChild(sw);
   add(); paint(); window.addEventListener('scroll',near,{passive:true}); near();
 }
 function filterLists(idx){
@@ -1336,20 +1328,41 @@ window.addEventListener('load',f);window.addEventListener('resize',f);})();
     var n=0;
     function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
     function card(where){
-      var c=all[n++%all.length], el=document.createElement('aside'); el.className='ns-partner ns-partner--'+where; el.setAttribute('aria-label','Sponsored');
-      el.innerHTML='<a href="'+esc(c.href)+'" target="_blank" rel="sponsored noopener"><img src="'+esc(c.imgs[Math.floor(Math.random()*c.imgs.length)])+'" alt="" loading="lazy" width="1600" height="900">'+
-        '<span class="ns-partner__body"><span class="ns-partner__tag">Sponsored</span><strong>'+esc(c.title)+'</strong><span>'+esc(c.line)+'</span><span class="ns-partner__cta">'+esc(c.cta||'See the offer')+' \u2192</span>'+
-        '<small>Paid promotion. Not investment advice or a recommendation.'+(c.small?' '+esc(c.small):'')+'</small></span></a>';
+      var c=all[n++%all.length], el=document.createElement(where==='grid'?'article':'aside'), img=esc(c.imgs[Math.floor(Math.random()*c.imgs.length)]);
+      var link='href="'+esc(c.href)+'" target="_blank" rel="sponsored noopener"', note='Paid promotion. Not advice.'+(c.small?' '+esc(c.small):'');
+      el.setAttribute('aria-label','Sponsored');
+      if(where==='grid'){
+        el.className='ns-card ns-partner-card';
+        el.innerHTML='<a class="ns-card__media" '+link+' tabindex="-1" aria-hidden="true"><img src="'+img+'" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></a>'+
+          '<div class="ns-card__body"><span class="ns-chip">Sponsored</span><h3 class="ns-card__title"><a '+link+'>'+esc(c.title)+'</a></h3><p class="ns-card__excerpt">'+esc(c.line)+'</p>'+
+          '<div class="ns-meta"><span class="ns-partner__note">'+note+'</span><a class="ns-more" '+link+'>'+esc(c.cta||'See the offer')+' \u2192</a></div></div>';
+        return el;
+      }
+      el.className='ns-partner ns-partner--'+where;
+      el.innerHTML='<a '+link+'><img src="'+img+'" alt="" loading="lazy" width="1600" height="900"><span class="ns-partner__body"><span class="ns-partner__tag">Sponsored</span><strong>'+esc(c.title)+'</strong>'+
+        (where==='left'?'':'<span>'+esc(c.line)+'</span>')+'<span class="ns-partner__cta">'+esc(c.cta||'See the offer')+' \u2192</span><small>'+note+'</small></span></a>';
       return el;
     }
     var side=document.querySelector('.ns-side');
     if(side && !/^\/articles/.test(location.pathname)) side.insertBefore(card('side'), side.children[1]||null);
-    if(post){ var art=document.querySelector('.ns-article'), pager=art.querySelector('.ns-pager'); art.insertBefore(card('wide'), pager&&pager.parentNode===art?pager:null); }
+    if(post){ var art=document.querySelector('.ns-article'), pager=art.querySelector('.ns-pager'); art.insertBefore(card('wide'), pager&&pager.parentNode===art?pager:null);
+      var tries=0; (function left(){ var l=document.querySelector('.ns-left');
+        if(!l){ if(tries++<20) setTimeout(left,300); return; }
+        var wrap=document.createElement('div'); wrap.className='ns-left__stick'; var box=l.querySelector('.ns-left__box'); l.insertBefore(wrap,box); wrap.appendChild(box); wrap.appendChild(card('left')); })();
+    }
+    var done=0;
     function inGrid(){
       var g=document.querySelector('#Blog1 .ns-grid'); if(!g) return;
-      var cards=g.querySelectorAll('.ns-card'), every=/^\/articles/.test(location.pathname)?12:6;
-      for(var i=every-1;i<cards.length;i+=every){ var at=cards[i]; if(at.nextElementSibling && at.nextElementSibling.classList.contains('ns-partner')) continue; if(i===cards.length-1 && !/^\/articles/.test(location.pathname)) continue; g.insertBefore(card('grid'), at.nextSibling); }
+      var cards=[].slice.call(g.querySelectorAll('.ns-card:not(.ns-partner-card)'));
+      if(cards.length<done || !g.querySelector('.ns-partner-card')) done=0;   // the list was redrawn
+      var list=/^\/articles/.test(location.pathname), lead=list?0:1;   // home and topics start with one wide card
+      while(cards.length-done >= (done?12:lead+6)){
+        var step=done?12:lead+6, part=cards.slice(done,done+step), own=done?12:6, from=done?0:lead;
+        g.insertBefore(card('grid'), part[from+Math.floor(own/2)-1].nextSibling);
+        g.insertBefore(card('grid'), part[part.length-1].nextSibling);
+        done+=step;
+      }
     }
-    if(grid){ document.addEventListener('ns-cards',inGrid); inGrid(); setTimeout(inGrid,2500); }
+    if(grid){ document.addEventListener('ns-cards',inGrid); inGrid(); new MutationObserver(inGrid).observe(grid,{childList:true}); }
   }).catch(function(){});
 })();
