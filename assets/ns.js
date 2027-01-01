@@ -1223,3 +1223,17 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 /* wide tables in posts can be reached and scrolled with the keyboard */
 (function(){function f(){[].forEach.call(document.querySelectorAll('.post-body table'),function(t){if(t.scrollWidth>t.clientWidth+2&&!t.hasAttribute('tabindex'))t.setAttribute('tabindex','0');});}
 window.addEventListener('load',f);window.addEventListener('resize',f);})();
+
+/* Home and topic pages: the sidebar stays on screen while a long list of cards scrolls past it (no blank column) */
+(function(){
+  var side=document.querySelector('.ns-side'), main=document.querySelector('.ns-content');
+  if(!side||!main||document.querySelector('.ns-article')) return;
+  function fit(){
+    side.style.position=side.style.top=side.style.alignSelf='';
+    if(side.getBoundingClientRect().left < main.getBoundingClientRect().right-10) return;   // stacked on phones
+    side.style.position='sticky'; side.style.alignSelf='start';
+    side.style.top=Math.min(96, window.innerHeight-side.offsetHeight-20)+'px';
+  }
+  fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
+  if(window.ResizeObserver){ var h=0; new ResizeObserver(function(){ if(side.offsetHeight!==h){ h=side.offsetHeight; fit(); } }).observe(side); }
+})();
