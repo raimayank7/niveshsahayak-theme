@@ -1290,6 +1290,31 @@ window.addEventListener('load',f);window.addEventListener('resize',f);})();
   });
 })();
 
+/* Where you are: the section being read is marked in the contents list and on its heading */
+(function(){
+  var tick=false, now=null;
+  function run(){
+    tick=false;
+    var links=document.querySelectorAll('.ns-toc:not(.ns-pages) a[href*="#"]'); if(!links.length) return;
+    var cur=null, curH=null;
+    [].forEach.call(links,function(a){
+      var h=document.getElementById(decodeURIComponent(a.getAttribute('href').split('#')[1]||''));
+      if(h && h.offsetParent!==null && h.getBoundingClientRect().top<=window.innerHeight*0.3) { cur=a; curH=h; }
+    });
+    if(cur===now && (!cur || cur.classList.contains('is-current'))) return;
+    now=cur;
+    [].forEach.call(links,function(a){ a.classList.toggle('is-current',a===cur); if(a===cur) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
+    [].forEach.call(document.querySelectorAll('.ns-here'),function(h){ h.classList.remove('ns-here'); });
+    if(!cur) return;
+    curH.classList.add('ns-here');
+    var box=cur.closest('.ns-left__box');
+    if(box){ var b=box.getBoundingClientRect(), r=cur.getBoundingClientRect(); box.scrollTop+=(r.top+r.height/2)-(b.top+b.height/2); }
+  }
+  function soon(){ if(!tick){ tick=true; requestAnimationFrame(run); } }
+  window.addEventListener('scroll',soon,{passive:true}); window.addEventListener('resize',soon);
+  window.addEventListener('load',soon); setTimeout(soon,700); setTimeout(soon,2000);
+})();
+
 /* Article contents list (left): it follows your reading by itself; a soft fade shows there is more below */
 (function(){
   var tick=false;
@@ -1297,10 +1322,6 @@ window.addEventListener('load',f);window.addEventListener('resize',f);})();
     tick=false;
     var box=document.querySelector('.ns-left__box'), art=document.querySelector('.post-body'); if(!box||!art) return;
     var spare=box.scrollHeight-box.clientHeight;
-    if(spare>4){
-      var r=art.getBoundingClientRect(), done=Math.min(1,Math.max(0,(window.innerHeight*0.3-r.top)/r.height));
-      box.scrollTop=spare*done;
-    }
     box.classList.toggle('ns-more-below', spare-box.scrollTop>6);
   }
   function soon(){ if(!tick){ tick=true; requestAnimationFrame(run); } }

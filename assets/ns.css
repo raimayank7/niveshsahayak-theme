@@ -474,3 +474,9 @@ body:has(.ns-scrollfab) .ns-totop{bottom:calc(128px + env(safe-area-inset-bottom
 .ns-more-articles h2{font-size:clamp(1.3rem,1.15rem + .5vw,1.55rem);margin:0 0 16px}
 .ns-more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 .ns-more-all{display:flex;justify-content:center;margin-top:20px}
+
+/* Where you are in an article */
+.ns-toc a{border-radius:8px;transition:background-color .2s,color .2s}
+body .ns-toc:not(.ns-pages) a.is-current{display:block;background:rgba(45,196,182,.16);box-shadow:inset 3px 0 0 #2dc4b6;padding-left:10px;font-weight:700;color:inherit;text-decoration:none}
+.ns-prose .ns-here{position:relative}
+.ns-prose .ns-here::before{content:"";position:absolute;left:-14px;top:.1em;bottom:.1em;width:4px;border-radius:4px;background:#2dc4b6}
