@@ -472,5 +472,5 @@ body:has(.ns-scrollfab) .ns-totop{bottom:calc(128px + env(safe-area-inset-bottom
 /* More articles under an article */
 .ns-more-articles{margin-top:36px;margin-bottom:8px}
 .ns-more-articles h2{font-size:clamp(1.3rem,1.15rem + .5vw,1.55rem);margin:0 0 16px}
-.ns-more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
+.ns-more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 .ns-more-all{display:flex;justify-content:center;margin-top:20px}
