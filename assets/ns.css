@@ -463,3 +463,8 @@ body.ns-three .ns-left__stick .ns-left__box{position:static;max-height:calc(100v
 .ns-scrollfab[aria-pressed="true"]{background:#157a3c;border-color:#157a3c;color:#fff}
 @media (min-width:1041px){ .ns-scrollfab{width:40px;height:40px;bottom:112px} }
 body.ns-atend .ns-scrollfab{opacity:0;visibility:hidden;pointer-events:none}
+
+/* corner order from the top: back to top, infinite scroll, WhatsApp */
+body .ns-scrollfab{bottom:calc(72px + env(safe-area-inset-bottom))}
+body:has(.ns-scrollfab) .ns-totop{bottom:calc(128px + env(safe-area-inset-bottom))}
+@media (min-width:1041px){ body .ns-scrollfab{bottom:64px} body:has(.ns-scrollfab) .ns-totop{bottom:112px} }
