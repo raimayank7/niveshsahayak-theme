@@ -1214,3 +1214,12 @@ loadPages(nsMain);
 /* on phones and tablets the contents list starts folded, so the article is near the top */
 (function(){var n=0;function f(){var t=document.querySelector('.is-post .ns-toc');if(t){if(window.innerWidth<1041)t.open=false;}else if(n++<20)setTimeout(f,250);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})();
+
+/* hide the floating buttons while the bottom line of the page is on screen */
+(function(){function go(){var t=document.querySelector('.ns-legal__bottom');if(!t||!window.IntersectionObserver)return;
+new IntersectionObserver(function(e){document.body.classList.toggle('ns-atend',e[0].isIntersecting);}).observe(t);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+
+/* wide tables in posts can be reached and scrolled with the keyboard */
+(function(){function f(){[].forEach.call(document.querySelectorAll('.post-body table'),function(t){if(t.scrollWidth>t.clientWidth+2&&!t.hasAttribute('tabindex'))t.setAttribute('tabindex','0');});}
+window.addEventListener('load',f);window.addEventListener('resize',f);})();

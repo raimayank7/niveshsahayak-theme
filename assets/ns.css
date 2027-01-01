@@ -335,3 +335,19 @@ body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .is-post .ns-prose h4{font-size:clamp(1.08rem,1rem + .3vw,1.25rem)}
 .is-post .ns-prose table{font-size:clamp(.9rem,.82rem + .25vw,1.05rem)}
 body.ns-three .ns-left .ns-toc ol{font-size:clamp(.86rem,.7rem + .24vw,1rem)}
+
+/* no blank strip under the footer: the floating buttons step away at the bottom of the page instead */
+body .ns-footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+body.ns-atend :is(.ns-fab,.ns-top,.ns-totop,.ns-backtop,[aria-label="Back to top"]){opacity:0!important;visibility:hidden!important;pointer-events:none}
+
+/* Readability: slightly stronger small grey and teal text (light), readable old-post text (dark), darker green button */
+html:not([data-theme="dark"]) :is(.ns-crumbs a,.ns-crumbs__cur,.ns-byline__who span,.ns-article time,.ns-readtime,.ns-tags>span,.ns-share__label,button[data-m]:not([aria-selected="true"]):not(.is-on)){color:#56657a}
+html:not([data-theme="dark"]) :is(.ns-chip,#nsc0-amt){color:#0a6463}
+html[data-theme="dark"] .post-body :is(blockquote p,p em,h4,h5,.people-also-search,.people-also-search *){color:var(--ink-2)!important}
+html[data-theme="dark"] .post-body .people-also-search{background:var(--surface)!important}
+html[data-theme="dark"] a[href$="app.niveshsahayak.in/"]{background-color:#0f766e}
+.ns-fab{background:#157a3c!important}
+.ns-disclaimer p a,.ns-legal p a{text-decoration:underline}
+html:not([data-theme="dark"]) .ns-sbtn>span{color:#1f2a3d}
+html:not([data-theme="dark"]) :is(#nsc0-rate,#nsc0-yrs,#nsc0-step){color:#0a6463}
+html:not([data-theme="dark"]) :is(.ns-field__val em,.ns-calc__label){color:#0a6463}
