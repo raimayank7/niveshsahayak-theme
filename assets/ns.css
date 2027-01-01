@@ -351,3 +351,8 @@ html[data-theme="dark"] a[href$="app.niveshsahayak.in/"]{background-color:#0f766
 html:not([data-theme="dark"]) .ns-sbtn>span{color:#1f2a3d}
 html:not([data-theme="dark"]) :is(#nsc0-rate,#nsc0-yrs,#nsc0-step){color:#0a6463}
 html:not([data-theme="dark"]) :is(.ns-field__val em,.ns-calc__label){color:#0a6463}
+
+/* 1 Jan 2027: the floating WhatsApp button is the icon only; its words stay for screen readers */
+a.ns-fab{width:54px;height:54px;padding:0;gap:0;justify-content:center}
+a.ns-fab svg{width:28px!important;height:28px!important}
+a.ns-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
