@@ -303,3 +303,17 @@ body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .ns-crumbs__cur{min-width:0;flex:1 1 8em}
 /* old posts' button stays inside a narrow phone */
 .post-body a.cta-btn{max-width:100%;box-sizing:border-box;white-space:normal}
+
+/* Blog posts on wide screens: three columns */
+@media (min-width:1280px){
+ body.ns-three{--wrap:min(1920px,calc(100vw - 16px))}
+ body.ns-three .ns-layout{grid-template-columns:270px minmax(0,1fr) 300px;gap:28px;padding-top:24px}
+ body.ns-three .ns-left{align-self:stretch}
+ body.ns-three .ns-left__box{position:sticky;top:104px;max-height:calc(100vh - 128px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+ body.ns-three .ns-left .ns-toc{margin:0;border:0;background:none;padding:16px}
+ body.ns-three .ns-left .ns-toc summary{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+ body.ns-three .ns-left .ns-toc ol{list-style:none;padding:0;margin:8px 0 0;font-size:.88rem;line-height:1.45}
+ body.ns-three .ns-left .ns-toc li.is-sub{list-style:none;padding-left:14px;opacity:.85}
+ body.ns-three .ns-article{background:none;border:0;box-shadow:none;padding:0}
+ body.ns-three .ns-article>*{max-width:880px;margin-left:auto;margin-right:auto}
+}
