@@ -638,6 +638,18 @@ function seoTitles(){
   else if(body.classList.contains('is-page')){ var pt=doc.title.split(' | '), x=tr(pt[0].trim()); if(x){ pt[0]=x; doc.title=pt.join(' | '); } }
 }
 
+/* "More articles" under an article: same language, same topic first */
+function moreArticles(idx,me){
+  if(doc.querySelector('.ns-more-articles')) return;
+  var pool=idx.filter(function(p){return p.l===me.l && p!==me;}), topic=me.tp[0];
+  var pick=pool.filter(function(p){return topic && p.tp.indexOf(topic)>-1;}).slice(0,3);
+  pool.forEach(function(p){ if(pick.length<3 && pick.indexOf(p)<0) pick.push(p); });
+  var lay=doc.querySelector('.ns-layout'); if(!lay || !pick.length) return;
+  var box=doc.createElement('section'); box.className='ns-wrap ns-more-articles';
+  box.innerHTML='<h2>'+esc(tr('More articles')||'More articles')+'</h2><div class="ns-more-grid">'+pick.map(cardHTML).join('')+'</div>'+
+    '<div class="ns-more-all"><a class="ns-btn ns-btn--ghost" href="/articles">'+esc(tr('All articles')||'All articles')+'</a></div>';
+  lay.parentNode.insertBefore(box,lay.nextSibling);
+}
 function articleExtras(idx){
   if(!isArticle) return;
   var here=normUrl(location.href), me=null;
@@ -656,6 +668,7 @@ function articleExtras(idx){
   if(older){ if(same[i+1]) older.href=same[i+1].u; else older.style.display='none'; }
   if(newer){ if(same[i-1]) newer.href=same[i-1].u; else newer.style.display='none'; }
   seoArticle(idx,me);
+  moreArticles(idx,me);
   // banner
   if(me.l===lang || trCode) return;
   var head=doc.querySelector('.ns-article__head')||title; if(!head) return;
