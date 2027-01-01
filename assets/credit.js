@@ -189,3 +189,45 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* "Want your business on this card?" under every sponsor card on every site (owner 1 Jan 2027). One place: this file is
+   loaded by all the sites. Only paid cards (links marked rel=sponsored), never twice (NS sites draw their own line). */
+(function () {
+  if (window.__nsPromoLine || !window.MutationObserver) return;
+  window.__nsPromoLine = 1;
+  var URL = 'https://promo.niveshsahayak.in/', timer = 0;
+  function line() {
+    var p = document.createElement('span');
+    p.className = 'ns-biz-line';
+    p.style.cssText = 'display:block;font-size:12.5px;line-height:1.5;margin:6px 2px 0;text-align:right;opacity:.85';
+    var a = document.createElement('a');
+    a.href = URL; a.target = '_blank'; a.rel = 'noopener';
+    a.style.cssText = 'color:inherit;text-decoration:underline';
+    a.textContent = 'Want your business on this card? Promote it here \u2192';
+    p.appendChild(a);
+    return p;
+  }
+  function has(el) { return !!el && el.nodeType === 1 && /(^|\s)(ns-biz-line|sp-promo|sp-own)(\s|$)/.test(el.className); }
+  function after(card) { if (card.parentNode && !has(card.nextElementSibling)) card.parentNode.insertBefore(line(), card.nextSibling); }
+  function inside(box) { if (box && !box.querySelector('.ns-biz-line, .sp-promo, .sp-own')) box.appendChild(line()); }
+  function each(sel, fn) {
+    var l = document.querySelectorAll(sel);
+    for (var i = 0; i < l.length; i++) fn(l[i]);
+  }
+  function run() {
+    timer = 0;
+    each('a.sponsor[rel~="sponsored"], a.promo-card[rel~="sponsored"], a.promo[rel~="sponsored"]', after);
+    each('a.cta-btn[rel~="sponsored"]', function (a) { inside(a.parentNode); });
+    each('aside.promo .promo-tx', function (t) { if (t.querySelector('a[rel~="sponsored"]')) inside(t); });
+    each('a.spon[rel~="sponsored"]', function (a) { after(a.parentNode); });
+  }
+  function soon() { if (!timer) timer = setTimeout(run, 200); }
+  function start() {
+    var st = document.createElement('style');
+    st.textContent = '@media print{.ns-biz-line{display:none!important}}';
+    document.head.appendChild(st);
+    new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+    soon();
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
