@@ -1224,10 +1224,10 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 (function(){function f(){[].forEach.call(document.querySelectorAll('.post-body table'),function(t){if(t.scrollWidth>t.clientWidth+2&&!t.hasAttribute('tabindex'))t.setAttribute('tabindex','0');});}
 window.addEventListener('load',f);window.addEventListener('resize',f);})();
 
-/* Home and topic pages: the sidebar stays on screen while a long list of cards scrolls past it (no blank column) */
+/* The right column scrolls with the page until its end, then stays on screen: no blank column, no inner scrollbar */
 (function(){
   var side=document.querySelector('.ns-side'), main=document.querySelector('.ns-content');
-  if(!side||!main||document.querySelector('.ns-article')) return;
+  if(!side||!main) return;
   function fit(){
     side.style.position=side.style.top=side.style.alignSelf='';
     if(side.getBoundingClientRect().left < main.getBoundingClientRect().right-10) return;   // stacked on phones
@@ -1249,4 +1249,22 @@ window.addEventListener('load',f);window.addEventListener('resize',f);})();
     }
     if(t.scrollWidth>t.parentNode.clientWidth+1){ var w=document.createElement('div'); w.className='ns-tablewrap'; w.tabIndex=0; t.parentNode.insertBefore(w,t); w.appendChild(t); }
   });
+})();
+
+/* Article contents list (left): it follows your reading by itself; a soft fade shows there is more below */
+(function(){
+  var tick=false;
+  function run(){
+    tick=false;
+    var box=document.querySelector('.ns-left__box'), art=document.querySelector('.post-body'); if(!box||!art) return;
+    var spare=box.scrollHeight-box.clientHeight;
+    if(spare>4){
+      var r=art.getBoundingClientRect(), done=Math.min(1,Math.max(0,(window.innerHeight*0.3-r.top)/r.height));
+      box.scrollTop=spare*done;
+    }
+    box.classList.toggle('ns-more-below', spare-box.scrollTop>6);
+  }
+  function soon(){ if(!tick){ tick=true; requestAnimationFrame(run); } }
+  window.addEventListener('scroll',soon,{passive:true}); window.addEventListener('resize',soon);
+  window.addEventListener('load',soon); setTimeout(soon,600); setTimeout(soon,2000);
 })();

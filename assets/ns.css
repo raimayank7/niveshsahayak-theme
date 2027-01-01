@@ -396,5 +396,19 @@ body .ns-prose th{white-space:normal}
   .ns-stack td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted)}
 }
 
-/* article pages: the right column stays on screen like the contents list on the left */
-body.ns-three .ns-side{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:thin}
+
+
+/* 1 Jan 2027: no scrollbars or cut-off boxes in the side columns; two matching round buttons clear of the text */
+body.ns-three{--wrap:min(1920px,calc(100vw - 112px))}
+body.ns-three .ns-left__box{scrollbar-width:none}
+body.ns-three .ns-left__box::-webkit-scrollbar{display:none}
+body.ns-three .ns-left__box.ns-more-below{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+body a.ns-fab,body .ns-totop{width:46px;height:46px;right:14px;border-radius:50%}
+body a.ns-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
+body.has-fab .ns-totop,body .has-fab .ns-totop{bottom:calc(72px + env(safe-area-inset-bottom))}
+body a.ns-fab svg{width:24px!important;height:24px!important}
+@media (min-width:1041px){
+  body a.ns-fab,body .ns-totop{width:40px;height:40px;right:5px}
+  body.has-fab .ns-totop,body .has-fab .ns-totop{bottom:64px}
+  body a.ns-fab svg{width:22px!important;height:22px!important}
+}
