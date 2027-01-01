@@ -294,3 +294,12 @@ body .ns-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .ns-hero .ns-hero__apps{margin-top:12px;font-size:.95em}
 .ns-dd li.ns-dd__sep{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
 .ns-aboutbox .ns-aboutbox__apps{margin-top:0}
+
+/* article contents list: sub-headings do not use up a number */
+.ns-toc li.is-sub{counter-increment:list-item 0}
+/* breadcrumb: names stay on one line each, the row wraps instead */
+.ns-crumbs{flex-wrap:wrap}
+.ns-crumbs a{white-space:nowrap}
+.ns-crumbs__cur{min-width:0;flex:1 1 8em}
+/* old posts' button stays inside a narrow phone */
+.post-body a.cta-btn{max-width:100%;box-sizing:border-box;white-space:normal}
