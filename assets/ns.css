@@ -418,3 +418,34 @@ body.ns-three .ns-left .ns-toc ol *{font-size:inherit!important}
 /* the WhatsApp logo sits exactly in the middle of its circle, and the buttons stand a little in from the edge */
 body a.ns-fab svg{margin:0!important;vertical-align:0!important}
 @media (min-width:1041px){body a.ns-fab,body .ns-totop{right:14px}}
+
+/* plain pages with side columns */
+@media (min-width:1041px){ .is-page.ns-three .ns-layout{grid-template-columns:270px minmax(0,1fr) 300px} }
+.is-page .ns-side{display:block}
+.ns-pages{padding:16px}
+.ns-pages__t{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ns-pages ul{list-style:none;margin:8px 0 0;padding:0}
+.ns-pages ul li{margin:0}
+body .ns-pages a{display:block;min-height:0;padding:4px 0;font-size:.84rem;color:var(--ink-2);text-decoration:none}
+.ns-pages a[aria-current]{font-weight:700;color:var(--primary)}
+/* All articles */
+.ns-all-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 0}
+.ns-all-count{margin:0;font-size:13px;color:var(--muted)}
+.ns-switch{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:600 14px inherit;cursor:pointer;padding:2px 0}
+.ns-switch__ic{font-size:22px;line-height:1;color:var(--primary)}
+.ns-switch__knob{margin-left:auto;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;flex:none}
+.ns-switch__knob::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.ns-switch[aria-checked="true"] .ns-switch__knob{background:#157a3c}
+.ns-switch[aria-checked="true"] .ns-switch__knob::after{left:19px}
+/* sponsor cards */
+.ns-partner{border:1px dashed var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin:0}
+.ns-partner a{display:flex;flex-direction:column;color:var(--ink);text-decoration:none!important}
+.ns-partner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0!important}
+.ns-partner__body{display:flex;flex-direction:column;gap:6px;padding:14px 16px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.ns-partner__tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.ns-partner strong{font-size:15px;color:var(--ink)}
+.ns-partner__cta{font-weight:700;color:var(--primary)}
+.ns-partner small{font-size:11.5px;color:var(--muted)}
+.ns-grid>.ns-partner{grid-column:1/-1}
+.ns-partner--wide{margin:28px 0}
+@media (min-width:640px){ .ns-partner--grid a,.ns-partner--wide a{flex-direction:row;align-items:center} .ns-partner--grid img,.ns-partner--wide img{width:44%} }
