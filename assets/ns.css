@@ -356,3 +356,45 @@ html:not([data-theme="dark"]) :is(.ns-field__val em,.ns-calc__label){color:#0a64
 a.ns-fab{width:54px;height:54px;padding:0;gap:0;justify-content:center}
 a.ns-fab svg{width:28px!important;height:28px!important}
 a.ns-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 1 Jan 2027: normal reading sizes, like other large sites (16px text) */
+.is-post .ns-prose{font-size:16px;line-height:1.7}
+.is-post .ns-article__title{font-size:clamp(1.45rem,1.15rem + .9vw,2rem);line-height:1.22}
+.is-post .ns-prose h2{font-size:clamp(1.25rem,1.15rem + .3vw,1.45rem)}
+.is-post .ns-prose h3{font-size:1.125rem}
+.is-post .ns-prose h4{font-size:1rem}
+body.ns-three .ns-left .ns-toc ol{font-size:.84rem}
+body .ns-prose blockquote{font-size:16px}
+body .ns-hero h1{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.5rem)}
+body .ns-hero .ns-lead{font-size:16px}
+body .ns-listhead h2,body .ns-inv__head h2{font-size:clamp(1.35rem,1.15rem + .6vw,1.6rem)}
+body .ns-card__title{font-size:17px}
+@media (min-width:900px){body .ns-grid .ns-card:first-child .ns-card__title{font-size:22px}}
+
+/* boxes used by older articles (replaces the outside Wealthy.css): left aligned, site fonts */
+.ns-prose .diagram-box,.ns-prose .math-box,.ns-prose .people-also-search,.ns-prose .translate-box,.ns-prose .cta-box{margin:1.5em 0;padding:16px 18px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.ns-prose .diagram-box{font:14px/1.75 var(--mono)}
+.ns-prose .math-box{border-left:4px solid var(--accent);font-size:15px;line-height:1.85}
+.ns-prose .math-box small{font-size:13px;color:var(--muted)}
+.ns-prose .people-also-search{font-size:14px;color:var(--muted)}
+.ns-prose .cta-box h3{margin-top:0}
+.ns-prose .cta-box p:last-child{margin-bottom:0}
+.ns-prose .cta-btn{display:inline-block;padding:11px 22px;border-radius:999px;background:#157a3c;color:#fff;font-weight:700;text-decoration:none}
+
+/* tables fit the reading column instead of scrolling sideways */
+body .ns-prose table:not(.tr-caption-container){display:table;overflow:visible;font-size:14px}
+body .ns-prose th,body .ns-prose td{padding:9px 11px;line-height:1.5;text-align:left}
+body .ns-prose th{white-space:normal}
+.ns-tablewrap{overflow-x:auto}
+@media (max-width:560px){
+  body .ns-prose table.ns-stack,.ns-stack tbody,.ns-stack tr,.ns-stack td,.ns-stack th{display:block;width:auto!important}
+  .ns-stack tr.ns-headrow,.ns-stack thead{display:none}
+  body .ns-prose table.ns-stack{border:0}
+  .ns-stack tr{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  body .ns-prose .ns-stack td,body .ns-prose .ns-stack tbody th{border:0;border-top:1px solid var(--line)}
+  body .ns-prose .ns-stack tr>:first-child{border-top:0;background:var(--surface-2);color:var(--ink);font-weight:700}
+  .ns-stack td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+}
+
+/* article pages: the right column stays on screen like the contents list on the left */
+body.ns-three .ns-side{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:thin}

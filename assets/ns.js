@@ -1237,3 +1237,16 @@ window.addEventListener('load',f);window.addEventListener('resize',f);})();
   fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
   if(window.ResizeObserver){ var h=0; new ResizeObserver(function(){ if(side.offsetHeight!==h){ h=side.offsetHeight; fit(); } }).observe(side); }
 })();
+
+/* Article tables: on phones each row becomes a small card; a very wide table scrolls inside its own box */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ns-prose table:not(.tr-caption-container)'),function(t){
+    var rows=t.rows; if(!rows.length) return;
+    var head=rows[0], isHead=head.querySelector('th') && (!rows[1] || head.querySelectorAll('th').length===head.cells.length);
+    if(isHead && head.cells.length>2){
+      head.className+=' ns-headrow'; t.classList.add('ns-stack');
+      [].forEach.call(rows,function(r,i){ if(i) [].forEach.call(r.cells,function(c,j){ if(head.cells[j]) c.setAttribute('data-label',head.cells[j].textContent.trim()); }); });
+    }
+    if(t.scrollWidth>t.parentNode.clientWidth+1){ var w=document.createElement('div'); w.className='ns-tablewrap'; w.tabIndex=0; t.parentNode.insertBefore(w,t); w.appendChild(t); }
+  });
+})();
