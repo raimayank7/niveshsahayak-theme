@@ -460,7 +460,10 @@ body.ns-three .ns-left__stick .ns-left__box{position:static;max-height:calc(100v
 @media (max-height:640px){ .ns-partner--left img{display:none} body.ns-three .ns-left__stick .ns-left__box{max-height:calc(100vh - 310px)} }
 /* infinite scroll: a round button above the other two */
 .ns-scrollfab{position:fixed;z-index:40;right:14px;bottom:calc(128px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-lg)}
-.ns-scrollfab[aria-pressed="true"]{background:#157a3c;border-color:#157a3c;color:#fff}
+.ns-scrollfab svg{width:24px;height:24px;display:block}
+.ns-scrollfab{padding:0}
+.ns-scrollfab[aria-pressed="true"]{border:2px solid #2dc4b6;color:#2dc4b6}
+html[data-theme="light"] .ns-scrollfab[aria-pressed="true"]{border-color:#0e746a;color:#0e746a}
 @media (min-width:1041px){ .ns-scrollfab{width:40px;height:40px;bottom:112px} }
 body.ns-atend .ns-scrollfab{opacity:0;visibility:hidden;pointer-events:none}
 

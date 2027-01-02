@@ -513,7 +513,7 @@ function allArticles(grid,idx){
     doc.dispatchEvent(new CustomEvent('ns-cards'));
   }
   function near(){ if(on && shown<list.length && foot.getBoundingClientRect().top < window.innerHeight+600){ add(); setTimeout(near,60); } }
-  var sw=doc.createElement('button'); sw.type='button'; sw.className='ns-scrollfab'; sw.textContent='\u221e';
+  var sw=doc.createElement('button'); sw.type='button'; sw.className='ns-scrollfab'; sw.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-1.7-2.4-3.2-3.8-5.2-3.8a3.8 3.8 0 0 0 0 7.6c2 0 3.5-1.4 5.2-3.8zm0 0c1.7 2.4 3.2 3.8 5.2 3.8a3.8 3.8 0 0 0 0-7.6c-2 0-3.5 1.4-5.2 3.8z"/></svg>';
   function paint(){ var t=(tr('Infinite scroll')||'Infinite scroll')+': '+(on?'on':'off'); sw.setAttribute('aria-pressed',on?'true':'false'); sw.setAttribute('aria-label',t); sw.title=t; btn.hidden=on||shown>=list.length; }
   sw.onclick=function(){ on=!on; try{ localStorage.setItem('ns-infinite',on?'1':'0'); }catch(e){} paint(); near(); };
   btn.onclick=add; doc.body.appendChild(sw);
